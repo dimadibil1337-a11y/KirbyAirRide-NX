@@ -1,0 +1,62 @@
+# Dragoon against Dolphin 2609a at matched game frames, both reading the disc at console speed,
+# triaged by eye from tools/dolphin_diff.py's side-by-sides. Format: dolphin_diff.py --help.
+# The next line is the tolerance and budget the scores were taken at, then a line a route for
+# the fields its converged movie played, ROUTE fields=N, and one line a route and checkpoint:
+# ROUTE FRAME share=S% max=M mean=E state=STATE CLASS REASON.
+# Scored on gcn-recomp 9358d34, which models Gekko's non-IEEE mode. Next to 6586763's scores,
+# on the same Dolphin runs, only air-ride-race 4200 and 6000 and city-trial 3300 moved
+# (docs/dev/status.md, "Non-IEEE mode"). 6586763 draws every vertex 1/12 of a pixel left and
+# up for the console's 7/12 pixel centre, as Dolphin corrects for it. Before it every menu
+# edge was about 0.09 px right of and below Dolphin's (docs/dev/status.md, "The pixel centre").
+# Both sides pin the RNG's seeds (dolphin_ref.py's game INI, Dragoon's DRAGOON_SEED_PIN), and
+# a race's or the city's checkpoints past its first two are matched by the main loop's pass,
+# scene.passes.
+# Every route's movie was converged on the count from vi.renew_last. A differing bug names
+# the first compared value to differ and the first Dragoon frame it does, from runs reading
+# every compared value each frame against Dolphin's at the same pass or one either side.
+tolerance=4 budget=0.1%
+# Top Ride's race matches through pass 564, the last its 4400 fields reach.
+top-ride-grass fields=4400
+air-ride-race fields=7600
+city-trial fields=4300
+top-ride-grass 60 share=0.000% max=3 mean=0.01 state=same within under the budget and the state matching
+top-ride-grass 304 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+top-ride-grass 314 share=0.001% max=5 mean=0.02 state=same within under the budget and the state matching
+top-ride-grass 1003 share=0.000% max=2 mean=0.01 state=same within under the budget and the state matching
+top-ride-grass 1013 share=0.000% max=3 mean=0.02 state=same within under the budget and the state matching
+top-ride-grass 1704 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+top-ride-grass 1714 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+top-ride-grass 2004 share=1.342% max=230 mean=1.11 state=same timing the SAVE icon is up in Dragoon, and Dolphin shows course select without it and puts it up 40 fields later; the rest is detail inside the course thumbnails
+top-ride-grass 2014 share=0.770% max=10 mean=0.19 state=same unclear detail inside the course thumbnails only, by 10 levels at most; their frames and every edge match, and the cause isn't known
+top-ride-grass 2609 share=0.000% max=2 mean=0.00 state=same within under the budget and the state matching
+top-ride-grass 2619 share=0.000% max=30 mean=0.01 state=same within under the budget and the state matching
+top-ride-grass 3235 share=0.011% max=20 mean=0.07 state=same within under the budget and the state matching
+top-ride-grass 3245 share=0.173% max=151 mean=0.47 state=same unclear lone pixels scattered over the course's fine texture as it fades in, not edges; the cause isn't known
+top-ride-grass 3600 share=0.467% max=124 mean=0.61 state=same unclear pass 367 of the race, every racer where Dolphin has it and the clock on 3.62 on both sides; lone pixels scattered over the course's fine texture, not edges, and the cause isn't known. Every compared value matches through pass 564, the last Dolphin's run reaches
+air-ride-race 60 share=0.000% max=3 mean=0.01 state=same within under the budget and the state matching
+air-ride-race 304 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+air-ride-race 314 share=0.001% max=5 mean=0.02 state=same within under the budget and the state matching
+air-ride-race 1003 share=0.000% max=2 mean=0.01 state=same within under the budget and the state matching
+air-ride-race 1013 share=0.000% max=3 mean=0.02 state=same within under the budget and the state matching
+air-ride-race 1604 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+air-ride-race 1614 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+air-ride-race 1904 share=1.322% max=234 mean=1.07 state=same timing the SAVE icon's load order, as top-ride-grass 2004; the rest is detail inside the course thumbnails
+air-ride-race 1914 share=0.620% max=10 mean=0.19 state=same unclear the course thumbnails' detail, as top-ride-grass 2014
+air-ride-race 2209 share=0.000% max=2 mean=0.00 state=same within under the budget and the state matching
+air-ride-race 2219 share=0.008% max=6 mean=0.01 state=same within under the budget and the state matching
+air-ride-race 3123 share=0.001% max=8 mean=0.03 state=same within under the budget and the state matching
+air-ride-race 3133 share=0.036% max=70 mean=0.24 state=same within under the budget and the state matching
+air-ride-race 4200 share=0.025% max=59 mean=0.38 state=same within under the budget and the state matching
+air-ride-race 6000 share=0.323% max=164 mean=0.53 state=same unclear pass 2879, lap 2 on both sides, every racer where Dolphin has it and the clock on 0:44:45; lone pixels along the course's fine texture, not edges, and the cause isn't known. player1.speed first differs at frame 3928, pass 807, where Dolphin's field holds the racers' speeds from its pass 806 field and their positions from its pass 807 field, each value bit for bit, so the read splits a pass and the race doesn't differ there. Taken one by one, every compared value is at Dolphin's fields of its pass or one either side to pass 3939, the last Dolphin's run reaches, but for the seed's single passes and passes 1864 (frame 4985) and 3863 (frame 6984), where all 17 differ for that pass alone, each Dragoon reading another point of the same game steps (docs/dev/status.md, "Air Ride's lone passes"), so the race's values agree to pass 3939. It differed at pass 763 before gcn-recomp modelled Gekko's non-IEEE mode
+city-trial 60 share=0.000% max=3 mean=0.01 state=same within under the budget and the state matching
+city-trial 304 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+city-trial 314 share=0.001% max=5 mean=0.02 state=same within under the budget and the state matching
+city-trial 1003 share=0.000% max=2 mean=0.01 state=same within under the budget and the state matching
+city-trial 1013 share=0.000% max=3 mean=0.02 state=same within under the budget and the state matching
+city-trial 1804 share=0.000% max=0 mean=0.00 state=same within under the budget and the state matching
+city-trial 1814 share=0.004% max=6 mean=0.02 state=same within under the budget and the state matching
+city-trial 2105 share=1.206% max=193 mean=0.99 state=same timing the SAVE icon's load order, as top-ride-grass 2004
+city-trial 2115 share=0.000% max=43 mean=0.01 state=same within under the budget and the state matching
+city-trial 2734 share=0.000% max=3 mean=0.03 state=same within under the budget and the state matching
+city-trial 2744 share=1.944% max=11 mean=0.31 state=same unclear every player starts in the same place on both sides; thin lines along the buildings' window texture, by 11 levels at most, not the buildings' outlines, and the cause isn't known
+city-trial 3300 share=0.420% max=15 mean=0.38 state=near unclear pass 568 of the city, Kirby on the same street and the clock on 4:54:10 on both sides; thin lines along the road's paving texture, by 15 levels at most, not edges, and the cause isn't known. Every compared value matches through pass 1033, the last Dolphin's run reaches. It differed at pass 273 before gcn-recomp modelled Gekko's non-IEEE mode

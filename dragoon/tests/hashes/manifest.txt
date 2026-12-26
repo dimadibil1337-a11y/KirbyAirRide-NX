@@ -1,0 +1,62 @@
+# route seconds dump_every required_frames [warm=N or warm-from=ROUTE] [probe settings]
+# Required frames are the frames a route must reach, and docs/dev/status.md lists the checkpoints it plays
+# to. Seconds are wall-clock with --fast.
+#
+# warm=N has tools/warm_shaders.py play the route to frame N instead of 900 frames past its last
+# required frame. N is a whole number past that frame, and a route has one at most.
+#
+# warm-from=ROUTE gives the route no warm-up pass of its own, because ROUTE's pass plays what the
+# route does. ROUTE has a pass of its own, and every program the route's own pass built has to
+# come from one pass or another.
+#
+# The three -courses routes race one course after another, each for as long as its own route's
+# pass played it. A race that follows another starts from another state of the game, and there
+# Sky Sands, Magma Flows, Frozen Hillside and Checker Knights each missed programs their own
+# passes built late. So Sky Sands and Magma Flows open the two air-ride-courses routes as their
+# own routes race them, to frames 14,400 and 13,200, while the other two keep passes of their own.
+#
+# city-trial-2p checks the entry screen with both players OK at 2700 and the two views at 3480,
+# 80 frames into the steering, as city-trial-4p does. It has a pass of its own, since played from
+# the eight other passes' cache to frame 4380 it compiled 7 programs none of them builds.
+#
+# air-ride-race, air-ride-celestial-valley and air-ride-beanstalk-park get the programs they first
+# draw past their own stretches from Sky Sands, which draws them by frame 14,186. Of the keys
+# air-ride-race's own pass built, 8 come from passes other than air-ride-courses-1.
+#
+# Two programs come from passes played past their routes' frames, since the disc's fast reads
+# (gcn-recomp b5ec329) changed the chained races that drew them. air-ride-race draws one at frame
+# 5,338, a 36-vertex piece over a CPU rider, which air-ride-courses-1's Fantasy Meadows race drew
+# by frame 18,348 with timed reads and no longer does. Checker Knights' race draws it at 8,436,
+# so that pass plays to 8,600. Top Ride Sky, Fire, Water and Metal draw the other, an item a CPU
+# holds, which top-ride-courses drew in its Grass race with timed reads. Its Fire race draws it
+# at 19,864, so that pass plays to 20,050.
+#
+# Only shader_cache.py diff shows the passes still build every key, so any change to a pass or the
+# route it plays means diffing the new warm-up's cache against the last one both ways. A change to
+# what the -courses routes race also means running the eight air-ride routes unpaced to frame
+# 16,000 again, as under "Chained course passes" in docs/dev/status.md.
+title          20 60 60,960
+menu           20 60 1200 warm-from=city-trial-stadium
+air-ride-race  30 60 4200,6000 warm-from=air-ride-courses-1
+city-trial     25 60 3300 warm-from=city-trial-stadium
+city-trial-4p  30 60 2700,3480 --pads=4 warm-from=city-trial-stadium-4p
+city-trial-2p  30 60 2700,3480 --pads=2
+air-ride-celestial-valley  25 60 4200 warm-from=air-ride-courses-1
+air-ride-sky-sands         25 60 4200 warm-from=air-ride-courses-1
+air-ride-frozen-hillside   25 60 4200 warm=6000
+air-ride-magma-flows       25 60 4200 warm-from=air-ride-courses-2
+air-ride-beanstalk-park    25 60 4200 warm-from=air-ride-courses-2
+air-ride-machine-passage   25 60 4200 warm-from=air-ride-courses-2
+air-ride-checker-knights   25 60 4200 warm=8600
+air-ride-courses-1         80 100 4200,17300,19100,22900 warm=23800
+air-ride-courses-2         72 100 4200,16100,19900 warm=20800
+top-ride-grass 30 60 3600 warm-from=top-ride-courses
+top-ride-sand  30 60 3600 warm-from=top-ride-courses
+top-ride-sky   30 60 3600 warm-from=top-ride-courses
+top-ride-fire  30 60 3600 warm-from=top-ride-courses
+top-ride-light 30 60 3600 warm-from=top-ride-courses
+top-ride-water 30 60 3600 warm-from=top-ride-courses
+top-ride-metal 30 60 3600 warm-from=top-ride-courses
+top-ride-courses      75 100 3600,6100,8600,11100,13600,16100,18600 warm=20050
+city-trial-stadium    60 300 4800,15600,17100,20400
+city-trial-stadium-4p 70 300 4200,4800,15600,17100,21000 --pads=4

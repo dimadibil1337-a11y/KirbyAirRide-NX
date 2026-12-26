@@ -1,0 +1,31 @@
+# addr  C statement replacing the original instruction at addr (one per line)
+# Hooks are declared here because the generated code is C and sees only recomp.h.
+# The test seed (src/seed_pin.cpp): five calls of OSGetTick or OSGetTime whose result seeds
+# HSD_Rand. With DRAGOON_SEED_PIN=1 each loads the constant Dolphin's game INI loads at the same
+# address with one lis (tools/dolphin_ref.py's SEED_PINS), and off it restates the call. main
+# stores this OSGetTick in HSD_RandDefaultSeed (0x805DCD30).
+80005A38 { int dragoon_seed_pinned(void); if (dragoon_seed_pinned()) c->r[3] = 0x00B90000u; else { c->lr = 0x80005A3Cu; fn_803DB530(c); } }
+# Top Ride's session keeps OSGetTime's low word at +0x1C, makes it the seed, and keeps the next
+# one's, doubled, at +0x20. fn_80286984 swaps in the first as the seed and fn_80286D7C the
+# second.
+802842D8 { int dragoon_seed_pinned(void); if (dragoon_seed_pinned()) c->r[4] = 0x40000000u; else { c->lr = 0x802842DCu; fn_803DB518(c); } }
+802842E0 { int dragoon_seed_pinned(void); if (dragoon_seed_pinned()) c->r[4] = 0x40000000u; else { c->lr = 0x802842E4u; fn_803DB518(c); } }
+# Two keep OSGetTime's low word at +0x70 of the object TopRide_GameSessionInit (0x8028C010) is
+# given, which it stores in the current seed at 0x8028C04C.
+8028B9EC { int dragoon_seed_pinned(void); if (dragoon_seed_pinned()) c->r[4] = 0x40000000u; else { c->lr = 0x8028B9F0u; fn_803DB518(c); } }
+8029CEA4 { int dragoon_seed_pinned(void); if (dragoon_seed_pinned()) c->r[4] = 0x40000000u; else { c->lr = 0x8029CEA8u; fn_803DB518(c); } }
+# HSD_CObjSetCurrent on entry, r3 the camera it makes current. The world cameras widened once
+# follow a change of output aspect (src/cameras.cpp), the HUD anchors take the camera's mark
+# (src/hud_anchors.cpp), then the camera census logs the camera
+# (src/census.cpp, DRAGOON_CENSUS=1). Restates the store of the stack frame and the store
+# watch the recompiler puts after it.
+80401150 { void dragoon_cameras_follow(void); void dragoon_hud_camera(uint32_t); void dragoon_census_camera(uint32_t); dragoon_cameras_follow(); dragoon_hud_camera(c->r[3]); dragoon_census_camera(c->r[3]); } { uint32_t ea = (c->r[1] + (uint32_t)-336); ST32(ea, c->r[1]); c->r[1] = ea; } WATCH_STORE(0x80401150u, c->r[1]);
+# GObj_SetTextureCamera, before it calls an object's render callback, r24 the object and r12
+# the callback, for the camera census and the HUD anchors (src/hud_anchors.cpp). Restates the
+# move of the callback to ctr.
+8042A13C { void dragoon_census_draw(uint32_t, uint32_t); void dragoon_hud_enter(uint32_t); dragoon_census_draw(c->r[24], c->r[12]); dragoon_hud_enter(c->r[12]); } c->ctr = c->r[12];
+# GObj_SetTextureCamera, once the render callback returns, for the camera census and the HUD
+# anchors. Restates the store that puts back the object that was drawing, r25, in
+# hsdGObj_current_render, written at its small-data address (0x805DE31C), and the store watch
+# after it.
+8042A144 { void dragoon_census_drawn(void); void dragoon_hud_leave(void); dragoon_census_drawn(); dragoon_hud_leave(); } ST32(0x805DE31Cu, c->r[25]); WATCH_STORE(0x8042A144u, 0x805DE31Cu);

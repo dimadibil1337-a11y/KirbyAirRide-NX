@@ -1,0 +1,11 @@
+# functions whose body is replaced by a runtime implementation (hle_<name>)
+OSSaveContext
+OSLoadContext
+OSReport
+OSPanic
+OSResetSystem
+HSD_CObjSetAspect
+HSD_CObjLoadDesc
+CObjRelease
+CObjAmnesia
+HSD_JObjDispAll

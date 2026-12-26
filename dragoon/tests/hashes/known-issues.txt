@@ -1,0 +1,5 @@
+# State checks the nightly run expects to fail, each for a bug not fixed yet, read by tools/known_issues.py.
+# A line is the route, the aspect and the checkpoint it fails at, then each field that's wrong there with
+# the value the bug gives it, then what's wrong. The run lists the check under Known issues and doesn't
+# fail for it only when the state matches the golden everywhere else and these fields hold these values.
+# Anything else fails as any check does, and one that passes is listed as passing, so its line can go.

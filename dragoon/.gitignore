@@ -1,0 +1,48 @@
+# Never commit the disc or anything made from it
+rom/*
+!rom/README.md
+build*/
+launcher/dist/
+saves/
+*.iso
+*.gcm
+*.ciso
+*.rvz
+*.gcz
+*.dol
+*.bin
+# A player's mods, which are game files and patch lists
+/mods
+*.dat
+*.hps
+*.bnr
+*.elf
+*.gct
+frame_*.png
+output_*.png
+stdout.txt
+panic.txt
+# What a playtest session records, wherever GCN_SESSION puts it
+*.raw
+*.raw.txt
+*.wav
+session.json
+inputs.txt
+.DS_Store
+
+# Local Claude settings and notes
+.claude/settings.local.json
+CLAUDE.local.md
+analysis/out/
+__pycache__/
+# Each player's own controller settings
+/controls.txt
+# Each player's own picture and menu sound settings, which the overlay menu's Display page saves
+/settings.txt
+# The launcher's SwiftPM builds
+launcher/.build/
+# What tools/ci.py's kit job leaves
+/engine kit/
+/stub game/
+# What its app job leaves
+/app job/
